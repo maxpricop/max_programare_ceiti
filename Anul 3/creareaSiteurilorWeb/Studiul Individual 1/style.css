@@ -1,4 +1,4 @@
-:root {
+html {
     --accent: #8bd7ed;
     --ink: #edf1f7;
     --muted: #aebbcf;
@@ -22,7 +22,8 @@ body {
 header,
 main,
 footer {
-    width: min(90%, 70rem);
+    width: 90%;
+    max-width: 70rem;
     margin-inline: auto;
 }
 
@@ -61,12 +62,12 @@ nav a {
     color: var(--muted);
     text-decoration: none;
 }
-nav a[aria-current="page"],
+nav a.active,
 a:hover {
     color: var(--ink);
     text-decoration: underline;
 }
-:focus-visible {
+:focus {
     outline: 0.15rem solid var(--accent);
     outline-offset: 0.25rem;
 }
@@ -90,12 +91,12 @@ h3 {
 h1 {
     max-width: 20ch;
     margin-block: 0.6rem 1rem;
-    font-size: clamp(2.3rem, 6vw, 4.3rem);
-    letter-spacing: -0.04em;
+    font-size: 2.3rem;
+    letter-spacing: 0;
 }
 h2 {
     margin-top: 0;
-    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-size: 2rem;
 }
 h3 {
     margin-block: 0.7rem;
@@ -145,12 +146,15 @@ figcaption {
 
 .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    grid-template-columns: 1fr 1fr;
     gap: 1.5rem;
     align-items: start;
 }
 .grid > * {
     min-width: 0;
+}
+.three-columns {
+    grid-template-columns: 1fr 1fr 1fr;
 }
 
 .card {
@@ -166,9 +170,6 @@ ol {
 }
 li {
     margin-block: 0.45rem;
-}
-li::marker {
-    color: var(--accent);
 }
 
 table {
@@ -207,7 +208,7 @@ textarea,
 button {
     font: inherit;
 }
-input:not([type="radio"]):not([type="checkbox"]),
+.text-input,
 select,
 textarea {
     width: 100%;
