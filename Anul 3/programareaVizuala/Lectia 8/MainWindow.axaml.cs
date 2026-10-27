@@ -8,10 +8,6 @@ using Avalonia.Media;
 namespace Lectia8;
 
 public partial class MainWindow : Window {
-    private double a;
-    private double b;
-    private double c;
-
     public MainWindow() {
         InitializeComponent();
         DegreeComboBox.SelectionChanged += DegreeComboBox_SelectionChanged;
@@ -27,7 +23,7 @@ public partial class MainWindow : Window {
     }
 
     private void ClearGraph() {
-        CurveCanvas.Children.Clear();
+        DrawAxes();
         FormulaText.Text = "";
         RootsText.Text = "";
         VertexText.Text = "";
@@ -45,31 +41,31 @@ public partial class MainWindow : Window {
     }
 
     private void Draw() {
+        ClearGraph();
         bool quadratic = DegreeComboBox.SelectedIndex == 1;
-        double newC = 0;
-        if (!ReadNumber(ATextBox, out double newA)
-            || !ReadNumber(BTextBox, out double newB)
-            || (quadratic && !ReadNumber(CTextBox, out newC))) {
-            ClearGraph();
+        double c = 0;
+        if (!ReadNumber(ATextBox, out double a)
+            || !ReadNumber(BTextBox, out double b)
+            || (quadratic && !ReadNumber(CTextBox, out c))) {
             ErrorText.Text = "Coeficienții trebuie să fie numere între -1 000 000 și 1 000 000.";
             ErrorText.IsVisible = true;
             return;
         }
 
-        // Pentru a * x + b, coeficientul lui x^2 este zero.
-        a = quadratic ? newA : 0;
-        b = quadratic ? newB : newA;
-        c = quadratic ? newC : newB;
-        ErrorText.IsVisible = false;
+        if (!quadratic) {
+            // Pentru a * x + b, coeficientul lui x^2 este zero.
+            c = b;
+            b = a;
+            a = 0;
+        }
 
         string formula = AddTerm("", a, "x²");
         formula = AddTerm(formula, b, "x");
         formula = AddTerm(formula, c, "");
         FormulaText.Text = "f(x) = " + (formula == "" ? "0" : formula);
 
-        ShowResults();
-        DrawAxes();
-        DrawCurve();
+        ShowResults(a, b, c);
+        DrawCurve(a, b, c);
     }
 
     private static string Number(double value) {
@@ -89,14 +85,15 @@ public partial class MainWindow : Window {
         if (coefficient == 0) {
             return formula;
         }
-        string sign = coefficient < 0 ? "-" : "+";
-        string number = Math.Abs(coefficient) == 1 && variable != "" ? "" : Number(Math.Abs(coefficient));
-        string prefix = formula == "" ? (coefficient < 0 ? "-" : "") : $" {sign} ";
-        return formula + prefix + number + variable;
+        double absolute = Math.Abs(coefficient);
+        string term = (absolute == 1 && variable != "" ? "" : Number(absolute)) + variable;
+        if (formula == "") {
+            return coefficient < 0 ? "-" + term : term;
+        }
+        return formula + (coefficient < 0 ? " - " : " + ") + term;
     }
 
-    private void ShowResults() {
-        VertexText.Text = "";
+    private void ShowResults(double a, double b, double c) {
         if (a == 0) {
             if (b != 0) {
                 RootsText.Text = $"x = {Number(-c / b)}";
@@ -131,7 +128,7 @@ public partial class MainWindow : Window {
     }
 
     private void DrawAxes() {
-        AxesCanvas.Children.Clear();
+        GraphCanvas.Children.Clear();
         IBrush grid = Brush.Parse("#E4E4E4");
         IBrush axis = Brush.Parse("#303030");
 
@@ -165,7 +162,7 @@ public partial class MainWindow : Window {
     }
 
     private void AddLine(double x1, double y1, double x2, double y2, IBrush color, double thickness = 1) {
-        AxesCanvas.Children.Add(new Line {
+        GraphCanvas.Children.Add(new Line {
             StartPoint = new Point(x1, y1),
             EndPoint = new Point(x2, y2),
             Stroke = color,
@@ -183,25 +180,26 @@ public partial class MainWindow : Window {
         };
         Canvas.SetLeft(label, left);
         Canvas.SetTop(label, top);
-        AxesCanvas.Children.Add(label);
+        GraphCanvas.Children.Add(label);
     }
 
-    private void DrawCurve() {
-        CurveCanvas.Children.Clear();
+    private void DrawCurve(double a, double b, double c) {
         Polyline curve = new() {
             Stroke = Brush.Parse("#004899"),
             StrokeThickness = 2,
             StrokeJoin = PenLineJoin.Round,
+            // Curba rămâne în interiorul grilei.
+            Clip = new RectangleGeometry(new Rect(30, 30, 840, 420)),
             Points = []
         };
         curve.Classes.Add("function");
 
-        for (int pixel = 0; pixel <= 840; pixel++) {
+        for (int pixel = 30; pixel <= 870; pixel++) {
             // Centrul este originea, iar axa Oy a ecranului este orientată în jos.
-            double x = (pixel - 420) / 30.0;
+            double x = (pixel - 450) / 30.0;
             double y = a * x * x + b * x + c;
-            curve.Points.Add(new Point(pixel, 210 - y * 30));
+            curve.Points.Add(new Point(pixel, 240 - y * 30));
         }
-        CurveCanvas.Children.Add(curve);
+        GraphCanvas.Children.Add(curve);
     }
 }

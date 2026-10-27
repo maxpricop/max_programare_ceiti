@@ -30,8 +30,8 @@ numerelor folosesc setările sistemului, prin `double.TryParse` și `ToString`.
 
 Fiecare pătrățel reprezintă 1 unitate pe ambele axe.
 Graficul afișează `x` între `-14` și `14`, respectiv `y` între `-7` și `7`.
-Numerele se afișează cu până
-la patru zecimale; valorile foarte mici sau mari folosesc notație științifică.
+Numerele se afișează cu până la patru zecimale; valorile foarte mici sau mari
+folosesc notație științifică.
 La calculul discriminantului se ignoră diferențele foarte mici de rotunjire.
 
 Exemple de încercat:
@@ -46,10 +46,16 @@ Exemple de încercat:
 | Gradul II | 1 | 0 | 2 | Parabolă fără rădăcini reale |
 
 Interfața este în `MainWindow.axaml`, iar calculele și desenarea sunt în
-`MainWindow.axaml.cs`. `DrawAxes` adaugă linii și etichete pe un `Canvas`.
+`MainWindow.axaml.cs`. Un singur `Canvas` de 900 x 480 conține grila, axele,
+etichetele și curba. Originea matematică este în punctul (450, 240).
+`DrawAxes` golește canvasul și adaugă liniile și etichetele.
 `DrawCurve` calculează câte un punct pentru fiecare pixel orizontal și le unește
-printr-un `Polyline`. Un `Viewbox` adaptează desenul la fereastră, cu aceeași
-scară pe ambele axe. `ShowResults` aplică formulele pentru ecuațiile de gradul I și II.
+printr-un `Polyline`, cu desenarea limitată la zona grilei prin `Clip`.
+La ștergere sau la date invalide, `DrawAxes` reface grila și axele, fără curbă.
+Un `Viewbox` adaptează desenul la fereastră, cu aceeași scară pe ambele axe.
+`ShowResults` aplică formulele pentru ecuațiile de gradul I și II.
+Coeficienții sunt variabile locale în `Draw` și sunt transmiși ca parametri
+către `ShowResults` și `DrawCurve`.
 
 Cele două animații sunt declarate în AXAML: apariția curbei în 0,25 secunde
 și tranziția opacității butoanelor în 0,12 secunde.

@@ -15,32 +15,24 @@
     >
     <Window.Styles>
         <Style
-            Selector="TextBox"
+            Selector="TextBox, ComboBox, Button"
             >
             <Setter
                 Property="MinHeight"
                 Value="28"
                 />
+        </Style>
+        <Style
+            Selector="TextBox"
+            >
             <Setter
                 Property="Padding"
                 Value="5,4"
                 />
         </Style>
         <Style
-            Selector="ComboBox"
-            >
-            <Setter
-                Property="MinHeight"
-                Value="28"
-                />
-        </Style>
-        <Style
             Selector="Button"
             >
-            <Setter
-                Property="MinHeight"
-                Value="28"
-                />
             <Setter
                 Property="MinWidth"
                 Value="76"
@@ -126,9 +118,7 @@
             Grid.Row="1"
             Spacing="4"
             >
-            <WrapPanel
-                Orientation="Horizontal"
-                >
+            <WrapPanel>
                 <ComboBox
                     x:Name="DegreeComboBox"
                     SelectedIndex="1"
@@ -236,23 +226,10 @@
                 Stretch="Uniform"
                 >
                 <Canvas
+                    x:Name="GraphCanvas"
                     Width="900"
                     Height="480"
-                    >
-                    <Canvas
-                        x:Name="AxesCanvas"
-                        Width="900"
-                        Height="480"
-                        />
-                    <Canvas
-                        x:Name="CurveCanvas"
-                        Width="840"
-                        Height="420"
-                        Canvas.Left="30"
-                        Canvas.Top="30"
-                        ClipToBounds="True"
-                        />
-                </Canvas>
+                    />
             </Viewbox>
         </Border>
 
