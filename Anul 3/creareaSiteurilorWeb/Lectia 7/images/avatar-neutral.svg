@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 88 88">
+    <title>Avatar generic</title>
+    <rect width="88" height="88" fill="#e6e6e6" />
+    <circle cx="44" cy="32" r="15" fill="#969696" />
+    <path d="M16 88V76a28 28 0 0 1 56 0v12Z" fill="#969696" />
+</svg>
