@@ -1,0 +1,249 @@
+<Window
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:models="using:ProductManagement.Models"
+    x:Class="ProductManagement.MainWindow"
+    Title="Gestionarea produselor"
+    Width="920"
+    Height="580"
+    MinWidth="780"
+    MinHeight="440"
+    WindowStartupLocation="CenterScreen"
+    >
+    <Grid
+        Margin="12"
+        RowDefinitions="Auto,Auto,*,Auto,Auto,Auto"
+        RowSpacing="10"
+        >
+        <Grid
+            ColumnDefinitions="80,*,*,110,100"
+            ColumnSpacing="8"
+            >
+            <StackPanel
+                Spacing="4"
+                >
+                <Label
+                    Content="ID"
+                    Target="{Binding #IdTextBox}"
+                    Padding="0"
+                    />
+                <TextBox
+                    x:Name="IdTextBox"
+                    AutomationProperties.Name="ID"
+                    />
+            </StackPanel>
+
+            <StackPanel
+                Grid.Column="1"
+                Spacing="4"
+                >
+                <Label
+                    Content="Denumire"
+                    Target="{Binding #NameTextBox}"
+                    Padding="0"
+                    />
+                <TextBox
+                    x:Name="NameTextBox"
+                    AutomationProperties.Name="Denumire"
+                    />
+            </StackPanel>
+
+            <StackPanel
+                Grid.Column="2"
+                Spacing="4"
+                >
+                <Label
+                    Content="Categorie"
+                    Target="{Binding #CategoryTextBox}"
+                    Padding="0"
+                    />
+                <TextBox
+                    x:Name="CategoryTextBox"
+                    AutomationProperties.Name="Categorie"
+                    />
+            </StackPanel>
+
+            <StackPanel
+                Grid.Column="3"
+                Spacing="4"
+                >
+                <Label
+                    Content="Preț"
+                    Target="{Binding #PriceTextBox}"
+                    Padding="0"
+                    />
+                <TextBox
+                    x:Name="PriceTextBox"
+                    AutomationProperties.Name="Preț"
+                    />
+            </StackPanel>
+
+            <StackPanel
+                Grid.Column="4"
+                Spacing="4"
+                >
+                <Label
+                    Content="Cantitate"
+                    Target="{Binding #QuantityTextBox}"
+                    Padding="0"
+                    />
+                <TextBox
+                    x:Name="QuantityTextBox"
+                    AutomationProperties.Name="Cantitate"
+                    />
+            </StackPanel>
+        </Grid>
+
+        <StackPanel
+            Grid.Row="1"
+            Orientation="Horizontal"
+            Spacing="8"
+            >
+            <Button
+                x:Name="AddButton"
+                Content="Adaugă produs"
+                Click="Add_Click"
+                />
+            <Button
+                x:Name="DeleteButton"
+                Content="Șterge produsul selectat"
+                Click="Delete_Click"
+                />
+        </StackPanel>
+
+        <DataGrid
+            x:Name="ProductsGrid"
+            Grid.Row="2"
+            AutoGenerateColumns="False"
+            IsReadOnly="True"
+            CanUserResizeColumns="True"
+            GridLinesVisibility="All"
+            SelectionMode="Single"
+            AutomationProperties.Name="Lista produselor"
+            >
+            <DataGrid.Columns>
+                <DataGridTextColumn
+                    x:DataType="models:Product"
+                    Header="ID"
+                    Binding="{Binding Id}"
+                    Width="70"
+                    />
+
+                <DataGridTextColumn
+                    x:DataType="models:Product"
+                    Header="Denumire"
+                    Binding="{Binding Name}"
+                    Width="2*"
+                    />
+
+                <DataGridTextColumn
+                    x:DataType="models:Product"
+                    Header="Categorie"
+                    Binding="{Binding Category}"
+                    Width="*"
+                    />
+
+                <DataGridTextColumn
+                    x:DataType="models:Product"
+                    Header="Preț"
+                    Binding="{Binding Price}"
+                    Width="110"
+                    />
+
+                <DataGridTextColumn
+                    x:DataType="models:Product"
+                    Header="Cantitate"
+                    Binding="{Binding Quantity}"
+                    Width="100"
+                    />
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <StackPanel
+            Grid.Row="3"
+            Spacing="8"
+            >
+            <Grid
+                ColumnDefinitions="Auto,*"
+                ColumnSpacing="8"
+                >
+                <Label
+                    Content="Calea fișierului"
+                    Target="{Binding #FilePathTextBox}"
+                    VerticalAlignment="Center"
+                    />
+                <TextBox
+                    x:Name="FilePathTextBox"
+                    Grid.Column="1"
+                    AutomationProperties.Name="Calea fișierului"
+                    />
+            </Grid>
+
+            <StackPanel
+                Orientation="Horizontal"
+                Spacing="8"
+                >
+                <Button
+                    x:Name="ImportButton"
+                    Content="Importă CSV"
+                    Click="Import_Click"
+                    />
+                <Button
+                    x:Name="ExportButton"
+                    Content="Exportă CSV"
+                    Click="Export_Click"
+                    />
+                <Button
+                    x:Name="ImportTxtButton"
+                    Content="Importă TXT"
+                    Click="Import_Click"
+                    />
+                <Button
+                    x:Name="ExportTxtButton"
+                    Content="Exportă TXT"
+                    Click="Export_Click"
+                    />
+            </StackPanel>
+
+            <StackPanel
+                Orientation="Horizontal"
+                Spacing="8"
+                >
+                <Button
+                    x:Name="ImportXmlButton"
+                    Content="Importă XML"
+                    Click="Import_Click"
+                    />
+                <Button
+                    x:Name="ExportXmlButton"
+                    Content="Exportă XML"
+                    Click="Export_Click"
+                    />
+                <Button
+                    x:Name="ImportJsonButton"
+                    Content="Importă JSON"
+                    Click="Import_Click"
+                    />
+                <Button
+                    x:Name="ExportJsonButton"
+                    Content="Exportă JSON"
+                    Click="Export_Click"
+                    />
+            </StackPanel>
+        </StackPanel>
+
+        <TextBlock
+            Grid.Row="4"
+            TextWrapping="Wrap"
+            Text="Importul înlocuiește lista curentă. Exportați pentru a păstra modificările."
+            />
+        <TextBlock
+            x:Name="MessageText"
+            Grid.Row="5"
+            MinHeight="34"
+            TextWrapping="Wrap"
+            AutomationProperties.LiveSetting="Polite"
+            Text="Adăugați un produs sau importați un fișier CSV, TXT, XML sau JSON."
+            />
+    </Grid>
+</Window>

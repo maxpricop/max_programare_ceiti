@@ -1,0 +1,23 @@
+<Products>
+    <Product>
+        <Id>1</Id>
+        <Name>Tastatură</Name>
+        <Category>Periferice</Category>
+        <Price>450</Price>
+        <Quantity>12</Quantity>
+    </Product>
+    <Product>
+        <Id>2</Id>
+        <Name>Mouse</Name>
+        <Category>Periferice</Category>
+        <Price>250.50</Price>
+        <Quantity>20</Quantity>
+    </Product>
+    <Product>
+        <Id>3</Id>
+        <Name>Monitor</Name>
+        <Category>Ecrane</Category>
+        <Price>3200</Price>
+        <Quantity>5</Quantity>
+    </Product>
+</Products>

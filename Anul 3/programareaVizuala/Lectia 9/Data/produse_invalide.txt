@@ -1,0 +1,2 @@
+1;Tastatură;Periferice;450;12
+2;Mouse;Periferice;-250;20

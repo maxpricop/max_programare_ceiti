@@ -1,0 +1,23 @@
+[
+    {
+        "Id": 1,
+        "Name": "Tastatură",
+        "Category": "Periferice",
+        "Price": 450,
+        "Quantity": 12
+    },
+    {
+        "Id": 2,
+        "Name": "Mouse",
+        "Category": "Periferice",
+        "Price": 250.50,
+        "Quantity": 20
+    },
+    {
+        "Id": 3,
+        "Name": "Monitor",
+        "Category": "Ecrane",
+        "Price": 3200,
+        "Quantity": 5
+    }
+]
