@@ -1,0 +1,73 @@
+<Window
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:views="using:BarberDesk.Views"
+    x:Class="BarberDesk.Views.ReportWindow"
+    Title="Raport pe frizeri"
+    Width="790"
+    Height="430"
+    MinWidth="690"
+    MinHeight="360"
+    WindowStartupLocation="CenterOwner"
+    >
+    <Grid Margin="24" RowDefinitions="Auto,*,Auto" RowSpacing="16">
+        <StackPanel Spacing="5">
+            <TextBlock Text="Raport pe frizeri" Classes="heading" />
+            <TextBlock x:Name="ScopeText" TextWrapping="Wrap" Foreground="#52635E" />
+        </StackPanel>
+
+        <Grid Grid.Row="1" RowDefinitions="Auto,*,Auto" ColumnDefinitions="*">
+            <Border Background="#E6ECEA" Padding="12,10">
+                <Grid ColumnDefinitions="*,84,84,74,135" ColumnSpacing="8">
+                    <TextBlock Text="Frizer" FontWeight="SemiBold" />
+                    <TextBlock Grid.Column="1" Text="Programate" TextAlignment="Right" FontWeight="SemiBold" />
+                    <TextBlock Grid.Column="2" Text="Finalizate" TextAlignment="Right" FontWeight="SemiBold" />
+                    <TextBlock Grid.Column="3" Text="Anulate" TextAlignment="Right" FontWeight="SemiBold" />
+                    <TextBlock Grid.Column="4" Text="Finalizate (MDL)" TextAlignment="Right" FontWeight="SemiBold" />
+                </Grid>
+            </Border>
+
+            <ScrollViewer Grid.Row="1" Background="White">
+                <StackPanel>
+                    <TextBlock
+                        x:Name="EmptyText"
+                        Text="Nu există programări pentru filtrele alese."
+                        HorizontalAlignment="Center"
+                        Margin="12,20"
+                        />
+                    <ItemsControl x:Name="ReportRows">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="views:BarberReportRow">
+                                <Border BorderBrush="#D5DEDA" BorderThickness="0,0,0,1" Padding="12,10">
+                                    <Grid ColumnDefinitions="*,84,84,74,135" ColumnSpacing="8">
+                                        <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis" />
+                                        <TextBlock Grid.Column="1" Text="{Binding Scheduled}" TextAlignment="Right" />
+                                        <TextBlock Grid.Column="2" Text="{Binding Completed}" TextAlignment="Right" />
+                                        <TextBlock Grid.Column="3" Text="{Binding Cancelled}" TextAlignment="Right" />
+                                        <TextBlock
+                                            Grid.Column="4"
+                                            Text="{Binding CompletedValue, StringFormat={}{0:0.00}}"
+                                            TextAlignment="Right"
+                                            />
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </ScrollViewer>
+
+            <Border Grid.Row="2" Background="#E6ECEA" Padding="12,10">
+                <Grid ColumnDefinitions="*,84,84,74,135" ColumnSpacing="8">
+                    <TextBlock Text="Total" FontWeight="SemiBold" />
+                    <TextBlock x:Name="TotalScheduled" Grid.Column="1" TextAlignment="Right" FontWeight="SemiBold" />
+                    <TextBlock x:Name="TotalCompleted" Grid.Column="2" TextAlignment="Right" FontWeight="SemiBold" />
+                    <TextBlock x:Name="TotalCancelled" Grid.Column="3" TextAlignment="Right" FontWeight="SemiBold" />
+                    <TextBlock x:Name="TotalValue" Grid.Column="4" TextAlignment="Right" FontWeight="SemiBold" />
+                </Grid>
+            </Border>
+        </Grid>
+
+        <Button Grid.Row="2" Content="Închide" HorizontalAlignment="Right" Click="Close_Click" />
+    </Grid>
+</Window>
