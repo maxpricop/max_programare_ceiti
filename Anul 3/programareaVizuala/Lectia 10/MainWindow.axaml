@@ -1,0 +1,65 @@
+<Window
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:Lectia10"
+    x:Class="Lectia10.MainWindow"
+    Title="Evidența persoanelor"
+    Width="660"
+    Height="470"
+    MinWidth="500"
+    MinHeight="360"
+    WindowStartupLocation="CenterScreen"
+    >
+    <Grid Margin="16" RowDefinitions="Auto,*,Auto" RowSpacing="12">
+        <StackPanel Orientation="Horizontal" Spacing="12">
+            <Button Content="Conectează" Click="Connect_Click" />
+            <TextBlock x:Name="ConnectionText" Text="Neconectat" VerticalAlignment="Center" />
+        </StackPanel>
+
+        <Grid x:Name="PeoplePanel" Grid.Row="1" RowDefinitions="Auto,*,Auto,Auto" RowSpacing="10" IsEnabled="False">
+            <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
+                <TextBox x:Name="SearchInput" PlaceholderText="Nume sau fragment de nume"
+                    AutomationProperties.Name="Nume de căutat" />
+                <Button Grid.Column="1" Content="Caută" Click="Search_Click" />
+                <Button Grid.Column="2" Content="Arată toate" Click="ShowAll_Click" />
+            </Grid>
+
+            <DataGrid
+                x:Name="PeopleGrid"
+                Grid.Row="1"
+                AutoGenerateColumns="False"
+                IsReadOnly="True"
+                SelectionMode="Single"
+                GridLinesVisibility="Horizontal"
+                SelectionChanged="PeopleGrid_SelectionChanged"
+                AutomationProperties.Name="Lista persoanelor"
+                >
+                <DataGrid.Columns>
+                    <DataGridTextColumn x:DataType="local:Person" Header="ID" Binding="{Binding Id}" Width="64" />
+                    <DataGridTextColumn x:DataType="local:Person" Header="Nume" Binding="{Binding Name}" Width="*" />
+                    <DataGridTextColumn x:DataType="local:Person" Header="Vârstă" Binding="{Binding Age}" Width="82" />
+                </DataGrid.Columns>
+            </DataGrid>
+
+            <Grid Grid.Row="2" ColumnDefinitions="*,110" ColumnSpacing="8">
+                <StackPanel Spacing="4">
+                    <Label Content="Nume" Target="{Binding #NameInput}" Padding="0" />
+                    <TextBox x:Name="NameInput" AutomationProperties.Name="Nume" />
+                </StackPanel>
+                <StackPanel Grid.Column="1" Spacing="4">
+                    <Label Content="Vârstă" Target="{Binding #AgeInput}" Padding="0" />
+                    <TextBox x:Name="AgeInput" AutomationProperties.Name="Vârstă" />
+                </StackPanel>
+            </Grid>
+
+            <StackPanel Grid.Row="3" Orientation="Horizontal" Spacing="8">
+                <Button Content="Adaugă" Click="Add_Click" />
+                <Button x:Name="UpdateButton" Content="Modifică" Click="Update_Click" IsEnabled="False" />
+                <Button x:Name="DeleteButton" Content="Șterge" Click="Delete_Click" IsEnabled="False" />
+            </StackPanel>
+        </Grid>
+
+        <TextBlock x:Name="MessageText" Grid.Row="2" Text="Apasă Conectează pentru a încărca datele."
+            TextWrapping="Wrap" />
+    </Grid>
+</Window>
