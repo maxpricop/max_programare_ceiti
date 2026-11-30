@@ -1,0 +1,15 @@
+<Window
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    x:Class="Lectia11.ConfirmWindow"
+    Title="Confirmă ștergerea" Width="420" SizeToContent="Height"
+    CanResize="False" WindowStartupLocation="CenterOwner"
+    >
+    <StackPanel Margin="24" Spacing="18">
+        <TextBlock x:Name="IntrebareText" TextWrapping="Wrap" />
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
+            <Button x:Name="AnuleazaButton" Content="Anulează" IsCancel="True" Click="Anuleaza_Click" />
+            <Button Content="Șterge" Click="Confirma_Click" />
+        </StackPanel>
+    </StackPanel>
+</Window>
