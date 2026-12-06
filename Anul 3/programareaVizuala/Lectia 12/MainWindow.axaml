@@ -1,0 +1,156 @@
+<Window
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:Lectia12"
+    x:Class="Lectia12.MainWindow"
+    Title="Evidența colegiului"
+    Width="1160" Height="700" MinWidth="1000" MinHeight="550"
+    Background="#F6F8FA" Foreground="#182B3B"
+    WindowStartupLocation="CenterScreen"
+    >
+    <Window.Styles>
+        <Style Selector="Label.field">
+            <Setter Property="Padding" Value="0,0,0,4" />
+            <Setter Property="FontWeight" Value="Medium" />
+        </Style>
+        <Style Selector="TextBlock.error">
+            <Setter Property="Foreground" Value="#902D24" />
+        </Style>
+    </Window.Styles>
+
+    <Grid RowDefinitions="Auto,Auto,*,Auto">
+        <Border Background="#1C3555" Padding="16,11">
+            <TextBlock Text="Evidența colegiului" Foreground="White" FontSize="22" FontWeight="Medium" />
+        </Border>
+
+        <Border Grid.Row="1" Background="White" BorderBrush="#D4DFE9" BorderThickness="0,0,0,1" Padding="14,4">
+            <StackPanel Orientation="Horizontal" Spacing="20">
+                <RadioButton x:Name="GrupeRadio" GroupName="Tabele" Content="Grupe" IsChecked="True" />
+                <RadioButton x:Name="EleviRadio" GroupName="Tabele" Content="Elevi" />
+                <RadioButton x:Name="SpecialitatiRadio" GroupName="Tabele" Content="Specialități" />
+            </StackPanel>
+        </Border>
+
+        <Grid Grid.Row="2" ColumnDefinitions="220,*,258">
+            <Border Background="#EBEFF4" BorderBrush="#D4DFE9" BorderThickness="0,0,1,0" Padding="14">
+                <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+                    <StackPanel Spacing="10">
+                        <TextBlock Text="Filtrare și căutare" FontSize="17" FontWeight="SemiBold" />
+
+                        <StackPanel>
+                            <Label x:Name="CautareLabel" Classes="field" Target="{Binding #CautareBox}" />
+                            <TextBox x:Name="CautareBox" />
+                        </StackPanel>
+
+                        <StackPanel x:Name="RandFiltruCategorie">
+                            <Label x:Name="FiltruCategorieLabel" Classes="field" Target="{Binding #FiltruCategorieBox}" />
+                            <ComboBox x:Name="FiltruCategorieBox" HorizontalAlignment="Stretch">
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate x:DataType="local:OptiuneFiltru">
+                                        <TextBlock Text="{Binding Denumire}" TextTrimming="CharacterEllipsis"
+                                            ToolTip.Tip="{Binding Denumire}" />
+                                    </DataTemplate>
+                                </ComboBox.ItemTemplate>
+                            </ComboBox>
+                        </StackPanel>
+
+                        <StackPanel x:Name="RandFiltruAn">
+                            <Label Classes="field" Content="An de studiu" Target="{Binding #FiltruAnBox}" />
+                            <ComboBox x:Name="FiltruAnBox" SelectedIndex="0" HorizontalAlignment="Stretch">
+                                <ComboBoxItem Content="Toți anii" />
+                                <ComboBoxItem Content="1" />
+                                <ComboBoxItem Content="2" />
+                                <ComboBoxItem Content="3" />
+                                <ComboBoxItem Content="4" />
+                            </ComboBox>
+                        </StackPanel>
+
+                        <Button Content="Resetează" Click="Reseteaza_Click"
+                            HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" />
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+
+            <DataGrid Grid.Column="1" Margin="14" x:Name="DateGrid" AutoGenerateColumns="False" IsReadOnly="True"
+                SelectionMode="Single" HeadersVisibility="Column" GridLinesVisibility="All" FontSize="13" RowHeight="27"
+                Background="White" BorderBrush="#BCCBD9" BorderThickness="1"
+                HorizontalGridLinesBrush="#DFE7EF" VerticalGridLinesBrush="#DFE7EF">
+                <DataGrid.Resources>
+                    <x:Double x:Key="DataGridSortIconMinWidth">0</x:Double>
+                    <SolidColorBrush x:Key="DataGridColumnHeaderBackgroundBrush">#1F6393</SolidColorBrush>
+                    <SolidColorBrush x:Key="DataGridColumnHeaderForegroundBrush">White</SolidColorBrush>
+                    <SolidColorBrush x:Key="DataGridColumnHeaderHoveredBackgroundBrush">#255978</SolidColorBrush>
+                    <ControlTheme x:Key="DataGridCellTextBlockTheme" TargetType="TextBlock">
+                        <Setter Property="Margin" Value="8,0" />
+                        <Setter Property="FontSize" Value="13" />
+                        <Setter Property="VerticalAlignment" Value="Center" />
+                        <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+                    </ControlTheme>
+                </DataGrid.Resources>
+                <DataGrid.Styles>
+                    <Style Selector="DataGridColumnHeader">
+                        <Setter Property="Padding" Value="8,0" />
+                    </Style>
+                </DataGrid.Styles>
+            </DataGrid>
+
+            <Border Grid.Column="2" Background="#EBEFF4" BorderBrush="#D4DFE9" BorderThickness="1,0,0,0" Padding="14">
+                <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+                    <StackPanel Spacing="10">
+                        <TextBlock Text="Datele înregistrării" FontSize="17" FontWeight="SemiBold" />
+
+                        <StackPanel>
+                            <Label x:Name="IdLabel" Classes="field" Target="{Binding #IdBox}" />
+                            <TextBox x:Name="IdBox" IsReadOnly="True" PlaceholderText="Automat" />
+                        </StackPanel>
+
+                        <StackPanel>
+                            <Label x:Name="NumeLabel" Classes="field" Target="{Binding #NumeBox}" />
+                            <TextBox x:Name="NumeBox" />
+                        </StackPanel>
+
+                        <StackPanel x:Name="RandPrenume">
+                            <Label Content="Prenume" Classes="field" Target="{Binding #PrenumeBox}" />
+                            <TextBox x:Name="PrenumeBox" MaxLength="50" />
+                        </StackPanel>
+
+                        <StackPanel x:Name="RandSpecialitate">
+                            <Label Content="Specialitate" Classes="field" Target="{Binding #SpecialitateBox}" />
+                            <ComboBox x:Name="SpecialitateBox" HorizontalAlignment="Stretch" PlaceholderText="Alege o specialitate">
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate x:DataType="local:Specialitate">
+                                        <TextBlock Text="{Binding Denumire}" TextTrimming="CharacterEllipsis"
+                                            ToolTip.Tip="{Binding Denumire}" />
+                                    </DataTemplate>
+                                </ComboBox.ItemTemplate>
+                            </ComboBox>
+                        </StackPanel>
+
+                        <StackPanel x:Name="RandNumar">
+                            <Label x:Name="NumarLabel" Classes="field" Target="{Binding #NumarBox}" />
+                            <TextBox x:Name="NumarBox" MaxLength="19" />
+                        </StackPanel>
+
+                        <Button Content="Adaugă" Classes="accent" Click="Adauga_Click"
+                            HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" />
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                            <Button x:Name="ModificaButton" Content="Modifică" IsEnabled="False" Click="Modifica_Click"
+                                HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" />
+                            <Button Grid.Column="1" x:Name="StergeButton" Content="Șterge" IsEnabled="False" Click="Sterge_Click"
+                                HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" />
+                        </Grid>
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+        </Grid>
+
+        <Border Grid.Row="3" Background="#DDE6EF" BorderBrush="#CCD9E4" BorderThickness="0,1,0,0" Padding="12,6">
+            <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+                <TextBlock x:Name="RezultatText" VerticalAlignment="Center" AutomationProperties.LiveSetting="Polite" />
+                <TextBlock Grid.Column="1" x:Name="StareText" VerticalAlignment="Center" TextWrapping="Wrap"
+                    AutomationProperties.LiveSetting="Polite" />
+                <TextBlock Grid.Column="2" x:Name="TimpText" VerticalAlignment="Center" />
+            </Grid>
+        </Border>
+    </Grid>
+</Window>
