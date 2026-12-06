@@ -1,0 +1,106 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    padding: 2rem 1rem;
+    margin: 0;
+    font-family: Arial, sans-serif;
+    line-height: 1.5;
+    color: #edddd4;
+    background: #283d3b;
+}
+
+header {
+    padding-bottom: 1.5rem;
+    margin-bottom: 1.75rem;
+    text-align: center;
+    border-bottom: 0.0625rem solid #197278;
+}
+
+h1 {
+    margin: 0;
+    font-size: 2rem;
+    color: #edddd4;
+}
+
+.catalog {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+}
+
+.card {
+    display: flex;
+    flex: 1 1 16.25rem;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
+    min-height: 36rem;
+    padding: 1.5rem;
+    color: #283d3b;
+    background: #edddd4;
+    border: 0.0625rem solid #197278;
+    border-radius: 0.5rem;
+}
+
+.card img {
+    flex-shrink: 0;
+    align-self: stretch;
+    width: auto;
+    height: 16rem;
+    object-fit: cover;
+    object-position: center top;
+    border-radius: 0.625rem;
+}
+
+.card h2 {
+    margin: 1rem 0 0.5rem;
+    font-size: 1.125rem;
+}
+
+.card p {
+    flex: 1;
+    margin: 0 0 1.25rem;
+    font-size: 0.875rem;
+    color: #283d3b;
+}
+
+.button {
+    display: inline-block;
+    align-self: stretch;
+    padding: 0.5rem 1.25rem;
+    color: #edddd4;
+    text-align: center;
+    text-decoration: none;
+    background: #283d3b;
+    border: 0.0625rem solid #197278;
+    border-radius: 0.3125rem;
+    box-shadow: 0 0.1875rem 0 rgb(40 61 59 / 0.2);
+    transition:
+        transform 0.15s ease,
+        background 0.15s ease,
+        box-shadow 0.15s ease;
+}
+
+.button:hover,
+.button:focus-visible {
+    color: #283d3b;
+    background: #edddd4;
+    border-color: #197278;
+    box-shadow: 0 0.3125rem 0 rgb(40 61 59 / 0.2);
+    transform: translateY(-0.125rem);
+}
+
+.button:active {
+    color: #edddd4;
+    background: #283d3b;
+    border-color: #197278;
+    box-shadow: 0 0.0625rem 0 rgb(40 61 59 / 0.2);
+    transform: translateY(0.125rem);
+}
+
+a:focus-visible {
+    outline: 0.125rem solid #283d3b;
+    outline-offset: 0.25rem;
+}

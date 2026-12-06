@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="ro">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>CinemaBox</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body id="acasa">
+        <!-- Header și navigare -->
+        <header class="header">
+            <a class="logo" href="#acasa">CinemaBox</a>
+            <nav class="meniu">
+                <a href="#acasa">Acasă</a>
+                <a href="#filme">Filme</a>
+                <a href="#categorii">Categorii</a>
+                <a href="#contact">Contact</a>
+            </nav>
+            <a class="buton" href="#contact">Abonează-te</a>
+        </header>
+
+        <main>
+            <!-- Banner principal -->
+            <section class="banner">
+                <img
+                    src="images/hunger-games-sunrise-on-the-reaping.jpg"
+                    alt="Posterul filmului Sunrise on the Reaping"
+                >
+                <div>
+                    <p>FILMUL SĂPTĂMÂNII</p>
+                    <h1>The Hunger Games: Sunrise on the Reaping</h1>
+                    <p class="descriere">
+                        Al șaselea film din seria Hunger Games spune povestea tânărului Haymitch Abernathy.
+                    </p>
+                    <a
+                        class="buton"
+                        href="https://en.wikipedia.org/wiki/The_Hunger_Games:_Sunrise_on_the_Reaping"
+                        target="_blank"
+                        >Vezi detalii</a
+                    >
+                </div>
+            </section>
+
+            <!-- Categorii -->
+            <section id="categorii" class="sectiune">
+                <h2>Categorii</h2>
+                <button class="categorie selectat" type="button">Toate</button>
+                <button class="categorie" type="button">Comedie</button>
+                <button class="categorie" type="button">Acțiune</button>
+                <button class="categorie" type="button">Animație</button>
+                <button class="categorie" type="button">Dramă</button>
+            </section>
+
+            <!-- Filme recomandate -->
+            <section id="filme" class="sectiune">
+                <h2>Filme recomandate</h2>
+                <div class="galerie">
+                    <article class="card">
+                        <img src="images/how-to-rob-a-bank.jpg" alt="Posterul filmului How to Rob a Bank">
+                        <div class="card-text">
+                            <h3>How to Rob a Bank</h3>
+                            <p class="gen">Comedie · 2026</p>
+                            <p>O bandă de hoți își filmează jafurile și le postează pe rețelele sociale.</p>
+                            <a
+                                class="buton"
+                                href="https://en.wikipedia.org/wiki/How_to_Rob_a_Bank_(2026_film)"
+                                target="_blank"
+                                >Vezi filmul</a
+                            >
+                        </div>
+                    </article>
+                    <article class="card">
+                        <img src="images/clayface.jpg" alt="Posterul filmului Clayface">
+                        <div class="card-text">
+                            <h3>Clayface</h3>
+                            <p class="gen">Dramă · 2026</p>
+                            <p>
+                                Un actor desfigurat cere ajutorul unei cercetătoare. Tratamentul îl transformă într-o
+                                creatură care își schimbă forma.
+                            </p>
+                            <a class="buton" href="https://en.wikipedia.org/wiki/Clayface_(film)" target="_blank"
+                                >Vezi filmul</a
+                            >
+                        </div>
+                    </article>
+                    <article class="card">
+                        <img
+                            src="images/spider-man-brand-new-day.jpg"
+                            alt="Posterul filmului Spider-Man: Brand New Day"
+                        >
+                        <div class="card-text">
+                            <h3>Spider-Man: Brand New Day</h3>
+                            <p class="gen">Acțiune · 2026</p>
+                            <p>Peter Parker a rămas singur și își dedică tot timpul protejării orașului.</p>
+                            <a
+                                class="buton"
+                                href="https://en.wikipedia.org/wiki/Spider-Man:_Brand_New_Day"
+                                target="_blank"
+                                >Vezi filmul</a
+                            >
+                        </div>
+                    </article>
+                    <article class="card">
+                        <img src="images/supergirl.jpg" alt="Posterul filmului Supergirl">
+                        <div class="card-text">
+                            <h3>Supergirl</h3>
+                            <p class="gen">Acțiune · 2026</p>
+                            <p>Kara Zor-El pleacă prin galaxie după cel care i-a rănit câinele, Krypto.</p>
+                            <a class="buton" href="https://en.wikipedia.org/wiki/Supergirl_(2026_film)" target="_blank"
+                                >Vezi filmul</a
+                            >
+                        </div>
+                    </article>
+                    <article class="card">
+                        <img src="images/toy-story-5.jpg" alt="Posterul filmului Toy Story 5">
+                        <div class="card-text">
+                            <h3>Toy Story 5</h3>
+                            <p class="gen">Animație · 2026</p>
+                            <p>Woody, Buzz și Jessie au un rival nou: tableta preferată a lui Bonnie.</p>
+                            <a class="buton" href="https://en.wikipedia.org/wiki/Toy_Story_5" target="_blank"
+                                >Vezi filmul</a
+                            >
+                        </div>
+                    </article>
+                    <article class="card">
+                        <img src="images/super-mario-galaxy.jpg" alt="Posterul filmului The Super Mario Galaxy Movie">
+                        <div class="card-text">
+                            <h3>The Super Mario Galaxy Movie</h3>
+                            <p class="gen">Animație · 2026</p>
+                            <p>Mario și Luigi pleacă în spațiu ca să o salveze pe Rosalina.</p>
+                            <a
+                                class="buton"
+                                href="https://en.wikipedia.org/wiki/The_Super_Mario_Galaxy_Movie"
+                                target="_blank"
+                                >Vezi filmul</a
+                            >
+                        </div>
+                    </article>
+                    <article class="card">
+                        <img src="images/backrooms.jpg" alt="Posterul filmului Backrooms">
+                        <div class="card-text">
+                            <h3>Backrooms</h3>
+                            <p class="gen">Dramă · 2026</p>
+                            <p>Sub un magazin de mobilă, doi oameni descoperă un șir nesfârșit de camere goale.</p>
+                            <a class="buton" href="https://en.wikipedia.org/wiki/Backrooms_(film)" target="_blank"
+                                >Vezi filmul</a
+                            >
+                        </div>
+                    </article>
+                    <article class="card">
+                        <img src="images/project-hail-mary.jpg" alt="Posterul filmului Project Hail Mary">
+                        <div class="card-text">
+                            <h3>Project Hail Mary</h3>
+                            <p class="gen">Dramă · 2026</p>
+                            <p>Un profesor se trezește pe o navă spațială și nu își amintește cum a ajuns acolo.</p>
+                            <a
+                                class="buton"
+                                href="https://en.wikipedia.org/wiki/Project_Hail_Mary_(film)"
+                                target="_blank"
+                                >Vezi filmul</a
+                            >
+                        </div>
+                    </article>
+                    <article class="card">
+                        <img src="images/avengers-doomsday.jpg" alt="Posterul filmului Avengers: Doomsday">
+                        <div class="card-text">
+                            <h3>Avengers: Doomsday</h3>
+                            <p class="gen">Acțiune · 2026</p>
+                            <p>Răzbunătorii revin, iar Robert Downey Jr. joacă rolul lui Doctor Doom.</p>
+                            <a class="buton" href="https://en.wikipedia.org/wiki/Avengers:_Doomsday" target="_blank"
+                                >Vezi filmul</a
+                            >
+                        </div>
+                    </article>
+                    <article class="card">
+                        <img src="images/dune-part-three.jpg" alt="Posterul filmului Dune: Part Three">
+                        <div class="card-text">
+                            <h3>Dune: Part Three</h3>
+                            <p class="gen">Acțiune · 2026</p>
+                            <p>Paul Atreides a devenit împărat și trebuie să facă față unei revolte.</p>
+                            <a class="buton" href="https://en.wikipedia.org/wiki/Dune:_Part_Three" target="_blank"
+                                >Vezi filmul</a
+                            >
+                        </div>
+                    </article>
+                    <article class="card">
+                        <img src="images/thunderbolts.jpg" alt="Posterul filmului Thunderbolts*">
+                        <div class="card-text">
+                            <h3>Thunderbolts*</h3>
+                            <p class="gen">Acțiune · 2025</p>
+                            <p>Un grup de antieroi cade într-o capcană și trebuie să lucreze împreună.</p>
+                            <a class="buton" href="https://en.wikipedia.org/wiki/Thunderbolts*" target="_blank"
+                                >Vezi filmul</a
+                            >
+                        </div>
+                    </article>
+                    <article class="card">
+                        <img src="images/fantastic-four.jpg" alt="Posterul filmului The Fantastic Four: First Steps">
+                        <div class="card-text">
+                            <h3>The Fantastic Four: First Steps</h3>
+                            <p class="gen">Acțiune · 2025</p>
+                            <p>Cei patru eroi fantastici își apără planeta de o amenințare venită din spațiu.</p>
+                            <a
+                                class="buton"
+                                href="https://en.wikipedia.org/wiki/The_Fantastic_Four:_First_Steps"
+                                target="_blank"
+                                >Vezi filmul</a
+                            >
+                        </div>
+                    </article>
+                    <article class="card">
+                        <img src="images/superman.jpg" alt="Posterul filmului Superman">
+                        <div class="card-text">
+                            <h3>Superman</h3>
+                            <p class="gen">Acțiune · 2025</p>
+                            <p>Superman se implică într-un conflict pus la cale de Lex Luthor.</p>
+                            <a class="buton" href="https://en.wikipedia.org/wiki/Superman_(2025_film)" target="_blank"
+                                >Vezi filmul</a
+                            >
+                        </div>
+                    </article>
+                    <article class="card">
+                        <img src="images/minecraft.jpg" alt="Posterul filmului A Minecraft Movie">
+                        <div class="card-text">
+                            <h3>A Minecraft Movie</h3>
+                            <p class="gen">Comedie · 2025</p>
+                            <p>Patru necunoscuți ajung printr-un portal într-o lume făcută din cuburi.</p>
+                            <a class="buton" href="https://en.wikipedia.org/wiki/A_Minecraft_Movie" target="_blank"
+                                >Vezi filmul</a
+                            >
+                        </div>
+                    </article>
+                    <article class="card">
+                        <img src="images/dune-part-two.jpg" alt="Posterul filmului Dune: Part Two">
+                        <div class="card-text">
+                            <h3>Dune: Part Two</h3>
+                            <p class="gen">Acțiune · 2024</p>
+                            <p>Paul Atreides se aliază cu fremenii ca să învingă Casa Harkonnen.</p>
+                            <a class="buton" href="https://en.wikipedia.org/wiki/Dune:_Part_Two" target="_blank"
+                                >Vezi filmul</a
+                            >
+                        </div>
+                    </article>
+                    <article class="card">
+                        <img src="images/dune.jpg" alt="Posterul filmului Dune">
+                        <div class="card-text">
+                            <h3>Dune</h3>
+                            <p class="gen">Acțiune · 2021</p>
+                            <p>Familia lui Paul Atreides primește controlul asupra planetei-deșert Arrakis.</p>
+                            <a class="buton" href="https://en.wikipedia.org/wiki/Dune_(2021_film)" target="_blank"
+                                >Vezi filmul</a
+                            >
+                        </div>
+                    </article>
+                    <article class="card">
+                        <img
+                            src="images/hunger-games-ballad.jpg"
+                            alt="Posterul filmului The Hunger Games: The Ballad of Songbirds & Snakes"
+                        >
+                        <div class="card-text">
+                            <h3>The Hunger Games: The Ballad of Songbirds &amp; Snakes</h3>
+                            <p class="gen">Dramă · 2023</p>
+                            <p>Tânărul Coriolanus Snow devine mentorul unei concurente din Jocurile Foamei.</p>
+                            <a
+                                class="buton"
+                                href="https://en.wikipedia.org/wiki/The_Hunger_Games:_The_Ballad_of_Songbirds_%26_Snakes"
+                                target="_blank"
+                                >Vezi filmul</a
+                            >
+                        </div>
+                    </article>
+                    <article class="card">
+                        <img
+                            src="images/hunger-games-mockingjay-2.jpg"
+                            alt="Posterul filmului The Hunger Games: Mockingjay – Part 2"
+                        >
+                        <div class="card-text">
+                            <h3>The Hunger Games: Mockingjay – Part 2</h3>
+                            <p class="gen">Acțiune · 2015</p>
+                            <p>Katniss conduce un grup de rebeli spre inima Capitoliului.</p>
+                            <a
+                                class="buton"
+                                href="https://en.wikipedia.org/wiki/The_Hunger_Games:_Mockingjay_%E2%80%93_Part_2"
+                                target="_blank"
+                                >Vezi filmul</a
+                            >
+                        </div>
+                    </article>
+                    <article class="card">
+                        <img
+                            src="images/hunger-games-mockingjay-1.jpg"
+                            alt="Posterul filmului The Hunger Games: Mockingjay – Part 1"
+                        >
+                        <div class="card-text">
+                            <h3>The Hunger Games: Mockingjay – Part 1</h3>
+                            <p class="gen">Acțiune · 2014</p>
+                            <p>Katniss se alătură rebeliunii din Districtul 13.</p>
+                            <a
+                                class="buton"
+                                href="https://en.wikipedia.org/wiki/The_Hunger_Games:_Mockingjay_%E2%80%93_Part_1"
+                                target="_blank"
+                                >Vezi filmul</a
+                            >
+                        </div>
+                    </article>
+                    <article class="card">
+                        <img
+                            src="images/hunger-games-catching-fire.jpg"
+                            alt="Posterul filmului The Hunger Games: Catching Fire"
+                        >
+                        <div class="card-text">
+                            <h3>The Hunger Games: Catching Fire</h3>
+                            <p class="gen">Acțiune · 2013</p>
+                            <p>După victoria din Jocuri, Katniss și Peeta devin ținta Capitoliului.</p>
+                            <a
+                                class="buton"
+                                href="https://en.wikipedia.org/wiki/The_Hunger_Games:_Catching_Fire"
+                                target="_blank"
+                                >Vezi filmul</a
+                            >
+                        </div>
+                    </article>
+                    <article class="card">
+                        <img src="images/hunger-games.jpg" alt="Posterul filmului The Hunger Games">
+                        <div class="card-text">
+                            <h3>The Hunger Games</h3>
+                            <p class="gen">Acțiune · 2012</p>
+                            <p>Katniss Everdeen și Peeta Mellark sunt obligați să participe la Jocurile Foamei.</p>
+                            <a
+                                class="buton"
+                                href="https://en.wikipedia.org/wiki/The_Hunger_Games_(film)"
+                                target="_blank"
+                                >Vezi filmul</a
+                            >
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <!-- Formular -->
+            <section id="contact" class="sectiune">
+                <h2>Recomandă un film</h2>
+                <form class="formular" action="#contact">
+                    <label for="nume">Nume</label>
+                    <input id="nume" name="nume" type="text" required>
+
+                    <label for="email">E-mail</label>
+                    <input id="email" name="email" type="email" required>
+
+                    <label for="titlu">Titlul filmului recomandat</label>
+                    <input id="titlu" name="titlu" type="text" required>
+
+                    <label for="gen">Genul filmului</label>
+                    <select id="gen" name="gen" required>
+                        <option value="">Alege genul</option>
+                        <option>Comedie</option>
+                        <option>Acțiune</option>
+                        <option>Animație</option>
+                        <option>Dramă</option>
+                    </select>
+
+                    <label for="mesaj">Mesaj</label>
+                    <textarea id="mesaj" name="mesaj" rows="4"></textarea>
+
+                    <button class="buton" type="submit">Trimite recomandarea</button>
+                </form>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p class="logo">CinemaBox</p>
+            <a href="#acasa">Acasă</a>
+            <a href="#filme">Filme</a>
+            <a href="#contact">Contact</a>
+            <p>© 2026 CinemaBox. Toate drepturile rezervate.</p>
+        </footer>
+    </body>
+</html>
